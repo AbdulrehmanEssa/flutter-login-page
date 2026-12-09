@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
     appId: '1:522626950774:web:1294a7eec0767c04372157',
     messagingSenderId: '522626950774',
     projectId: 'qr-scanner-app-6f8ab',
-    authDomain: 'myqrscanner.web.app',
+    authDomain: 'qr-scanner-app-6f8ab.firebaseapp.com',
     storageBucket: 'qr-scanner-app-6f8ab.firebasestorage.app',
     measurementId: 'G-QSFY1V69XK',
   );
@@ -69,7 +69,7 @@ class DefaultFirebaseOptions {
     appId: '1:522626950774:web:9f33bc1840f4c77a372157',
     messagingSenderId: '522626950774',
     projectId: 'qr-scanner-app-6f8ab',
-    authDomain: 'myqrscanner.web.app',
+    authDomain: 'qr-scanner-app-6f8ab.firebaseapp.com',
     storageBucket: 'qr-scanner-app-6f8ab.firebasestorage.app',
     measurementId: 'G-TMEWV0DRDY',
   );
