@@ -260,15 +260,23 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 // Header Logo and Title
                 Container(
-                  padding: const EdgeInsets.all(18),
+                  padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0F382C).withOpacity(0.08),
+                    color: Colors.white,
                     shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF0F382C).withValues(alpha: 0.12),
+                        blurRadius: 24,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
                   ),
                   child: Image.asset(
                     'assets/image/qrlogo.png',
-                    height: 70,
-                    width: 70,
+                    height: 110,
+                    width: 110,
+                    fit: BoxFit.contain,
                   ),
                 ),
                 const Gap(16),
