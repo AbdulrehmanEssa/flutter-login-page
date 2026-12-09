@@ -1,0 +1,39 @@
+
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "qr-scanner-app-6f8ab",
+          "appId": "1:522626950774:android:ac00cd2af519fb9e372157",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "qr-scanner-app-6f8ab",
+          "configurations": {
+            "android": "1:522626950774:android:ac00cd2af519fb9e372157",
+            "web": "1:522626950774:web:1294a7eec0767c04372157",
+            "windows": "1:522626950774:web:9f33bc1840f4c77a372157"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "target": "myqrscanner",
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

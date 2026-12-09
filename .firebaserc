@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "qr-scanner-app-6f8ab"
+  },
+  "targets": {
+    "qr-scanner-app-6f8ab": {
+      "hosting": {
+        "myqrscanner": [
+          "myqrscanner"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
