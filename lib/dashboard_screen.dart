@@ -3,6 +3,8 @@ import 'package:gap/gap.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:test_1/auth_service.dart';
 import 'scanner_screen.dart';
+import 'qr_generator_screen.dart';
+import 'created_qr_history_screen.dart';
 
 // Class alias for backwards compatibility
 typedef dashboard_screen = DashboardScreen;
@@ -122,6 +124,25 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         color: const Color(0xFF0F382C).withOpacity(0.08),
                         borderRadius: BorderRadius.circular(12),
                       ),
+                      child: const Icon(Icons.qr_code_2_rounded, color: Color(0xFF0F382C)),
+                    ),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const CreatedQrHistoryScreen(),
+                        ),
+                      );
+                    },
+                    tooltip: 'My Created QRs',
+                  ),
+                  IconButton(
+                    icon: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF0F382C).withOpacity(0.08),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                       child: const Icon(Icons.history_rounded, color: Color(0xFF0F382C)),
                     ),
                     onPressed: () {
@@ -132,7 +153,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ),
                       );
                     },
-                    tooltip: 'History',
+                    tooltip: 'Scan History',
                   ),
                   IconButton(
                     icon: Container(
@@ -155,10 +176,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 padding: const EdgeInsets.all(24),
                 child: Column(
                   children: [
-                    // Hero Scanner Icon Card
+                    // Hero Banner Card
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 24),
+                      padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 24),
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
                           colors: [Color(0xFF0F382C), Color(0xFF1B4D3E)],
@@ -177,30 +198,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       child: Column(
                         children: [
                           Container(
-                            padding: const EdgeInsets.all(20),
+                            padding: const EdgeInsets.all(18),
                             decoration: BoxDecoration(
                               color: Colors.white.withOpacity(0.12),
                               shape: BoxShape.circle,
                             ),
                             child: Image.asset(
                               'assets/image/qrlogo.png',
-                              height: 110,
-                              width: 110,
+                              height: 100,
+                              width: 100,
                             ),
                           ),
-                          const Gap(20),
+                          const Gap(16),
                           const Text(
-                            "Instant QR Scanner",
+                            "Scan & Generate QR Codes",
                             style: TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
-                              fontSize: 24,
+                              fontSize: 22,
                               letterSpacing: 0.5,
                             ),
                           ),
                           const Gap(8),
                           Text(
-                            "Point your camera at a QR code or upload an image from your gallery.",
+                            "Scan codes via camera/gallery or generate custom QR codes for links, text, and images.",
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: Colors.white.withOpacity(0.8),
@@ -212,9 +233,29 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                     ),
 
-                    const Gap(28),
+                    const Gap(24),
 
-                    // Primary Action: Camera Scanner
+                    // Feature 1: Create QR Code (NEW)
+                    _buildActionCard(
+                      context: context,
+                      title: "Create / Generate QR Code",
+                      subtitle: "Generate QR codes for URLs, custom text messages, or gallery images",
+                      icon: Icons.qr_code_2_rounded,
+                      color: const Color(0xFF52B788),
+                      isHighlight: true,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const QrGeneratorScreen(),
+                          ),
+                        );
+                      },
+                    ),
+
+                    const Gap(16),
+
+                    // Feature 2: Scan with Camera
                     _buildActionCard(
                       context: context,
                       title: "Scan with Camera",
@@ -233,11 +274,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
                     const Gap(16),
 
-                    // Secondary Action: Gallery Picker
+                    // Feature 3: Gallery Scanner
                     _buildActionCard(
                       context: context,
                       title: "Choose from Gallery",
-                      subtitle: "Select a photo or screenshot from your device gallery",
+                      subtitle: "Select a photo or screenshot from your device gallery to scan",
                       icon: Icons.photo_library_outlined,
                       color: const Color(0xFF2D6A4F),
                       onTap: () {
@@ -247,10 +288,29 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
                     const Gap(16),
 
-                    // History Card
+                    // Feature 4: My Created QR History
                     _buildActionCard(
                       context: context,
-                      title: "Scan History",
+                      title: "My Created QR Codes",
+                      subtitle: "View, download, share, and manage your generated QR codes",
+                      icon: Icons.auto_awesome_mosaic_rounded,
+                      color: const Color(0xFF1D3557),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const CreatedQrHistoryScreen(),
+                          ),
+                        );
+                      },
+                    ),
+
+                    const Gap(16),
+
+                    // Feature 5: Scan History Card
+                    _buildActionCard(
+                      context: context,
+                      title: "Scanned Links History",
                       subtitle: "View, open, and manage your previously scanned links",
                       icon: Icons.history_rounded,
                       color: const Color(0xFF40916C),
@@ -280,14 +340,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
     required IconData icon,
     required Color color,
     required VoidCallback onTap,
+    bool isHighlight = false,
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: isHighlight ? const Color(0xFF0F382C) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: isHighlight
+                ? const Color(0xFF0F382C).withOpacity(0.2)
+                : Colors.black.withOpacity(0.04),
             blurRadius: 15,
             offset: const Offset(0, 6),
           ),
@@ -306,13 +369,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
+                    color: isHighlight
+                        ? Colors.white.withOpacity(0.15)
+                        : color.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Icon(
                     icon,
                     size: 28,
-                    color: color,
+                    color: isHighlight ? Colors.white : color,
                   ),
                 ),
                 const Gap(16),
@@ -322,10 +387,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     children: [
                       Text(
                         title,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF0F382C),
+                          color: isHighlight ? Colors.white : const Color(0xFF0F382C),
                         ),
                       ),
                       const Gap(4),
@@ -333,7 +398,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         subtitle,
                         style: TextStyle(
                           fontSize: 12,
-                          color: Colors.grey.shade600,
+                          color: isHighlight
+                              ? Colors.white.withOpacity(0.8)
+                              : Colors.grey.shade600,
                         ),
                       ),
                     ],
@@ -342,7 +409,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 Icon(
                   Icons.arrow_forward_ios_rounded,
                   size: 16,
-                  color: Colors.grey.shade400,
+                  color: isHighlight ? Colors.white70 : Colors.grey.shade400,
                 ),
               ],
             ),
