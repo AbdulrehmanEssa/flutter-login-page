@@ -1,17 +1,15 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:gap/gap.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:gal/gal.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'storage_service.dart';
 import 'created_qr_service.dart';
-import 'helpers/qr_download_helper.dart';
+import 'helpers/qr_save_helper.dart';
 
 class QrGeneratorScreen extends StatefulWidget {
   final String? initialContent;
@@ -231,33 +229,13 @@ class _QrGeneratorScreenState extends State<QrGeneratorScreen>
 
       final String filename = 'my_qr_code_${DateTime.now().millisecondsSinceEpoch}.png';
 
-      if (kIsWeb) {
-        // Direct Browser File Download without Gal / MissingPluginException
-        await downloadQrImageWeb(pngBytes, filename);
-        _showSnackBar('QR Code downloaded to your Downloads folder!');
-      } else {
-        // Native Android / iOS Gallery Download with Gal
-        bool hasAccess = await Gal.hasAccess();
-        if (!hasAccess) {
-          hasAccess = await Gal.requestAccess();
-        }
-
-        if (!hasAccess) {
-          _showSnackBar('Gallery permission denied. Unable to save image.', isError: true);
-          return;
-        }
-
-        await Gal.putImageBytes(
-          pngBytes,
-          name: filename,
-        );
-
-        _showSnackBar('QR Code saved to Gallery!');
-      }
+      // Platform-isolated save: NEVER loads Gal or calls Gal.requestAccess on Web
+      final String successMessage = await saveQrImage(pngBytes, filename);
+      _showSnackBar(successMessage);
 
       _autoSaveQrHistory();
     } catch (e) {
-      _showSnackBar('Failed to download QR image: $e', isError: true);
+      _showSnackBar(e.toString().replaceAll('Exception: ', ''), isError: true);
     }
   }
 

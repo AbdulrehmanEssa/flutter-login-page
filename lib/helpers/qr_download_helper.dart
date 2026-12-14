@@ -1,2 +1,1 @@
-export 'qr_download_stub.dart'
-    if (dart.library.html) 'qr_download_web.dart';
+export 'qr_save_helper.dart';
